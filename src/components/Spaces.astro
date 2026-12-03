@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { text, type Locale } from '../i18n';
+import { spaces } from '../spaces';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = text[locale];
+---
+<Base locale={locale} route="/spaces/" title={t.spaces + ' · ledshic'} description={t.spacesIntro}>
+  <section class="directory">
+    <p class="eyebrow">SPACES</p>
+    <h1>{t.spaces}</h1>
+    <p class="lede">{t.spacesIntro}</p>
+    <ul class="directory-list">
+      {spaces.map(space => (
+        <li>
+          <a class="space-entry" href={space.urls[locale]}>
+            <div><h2>{space.titles[locale]}</h2><p>{space.descriptions[locale]}</p></div>
+            <span class="space-action">{t.visit}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

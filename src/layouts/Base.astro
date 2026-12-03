@@ -32,7 +32,7 @@ const english = localPath('en', hasAlternate || locale === 'en' ? route : '/');
   <header class="bar shell" id="top">
     <a class="brand" href={localPath(locale, '/#top')}><img src="/mark.svg" width="30" height="30" alt="">ledshic</a>
     <div class="header-links">
-      <nav aria-label={t.nav}><a href={localPath(locale, '/#notes')}>{t.notes}</a><a href={localPath(locale, '/#about')}>{t.about}</a><a class="out" href="https://github.com/ledshic">GitHub</a></nav>
+      <nav aria-label={t.nav}><a href={localPath(locale, '/spaces/')} aria-current={route === '/spaces/' ? 'page' : undefined}>{t.spaces}</a><a href={localPath(locale, '/#about')}>{t.about}</a><a class="out" href="https://github.com/ledshic">GitHub</a></nav>
       <nav class="language" aria-label={t.languages}>
         <a href={english} lang="en" hreflang="en" aria-label={hasAlternate || locale === "en" ? "English" : "English home"} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
         <span aria-hidden="true">/</span>

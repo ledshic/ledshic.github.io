@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../i18n';
+interface Props { id: string; locale: Locale }
+const { id, locale } = Astro.props;
+const target = `https://ledshic.github.io/notebook${locale === 'en' ? '/en' : ''}/notes/${id}/`;
+const title = locale === 'en' ? 'This note has moved' : '这篇笔记已迁移';
+const link = locale === 'en' ? 'Continue to the notebook' : '前往笔记博客';
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <link rel="canonical" href={target}>
+  <link rel="stylesheet" href="/styles.css">
+  <meta http-equiv="refresh" content={`0;url=${target}`}>
+</head>
+<body><main class="shell directory"><h1>{title}</h1><p><a class="textlink" href={target}>{link}</a></p></main></body>
+</html>

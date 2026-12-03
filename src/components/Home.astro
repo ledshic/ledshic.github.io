@@ -1,14 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { localPath, text, type Locale } from '../i18n';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = text[locale];
-const notes = (await getCollection(locale === 'en' ? 'notesEn' : 'notes')).sort(
-  (a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id)
-);
 ---
 <Base locale={locale}>
 <section class="intro" aria-labelledby="title">
@@ -16,7 +12,7 @@ const notes = (await getCollection(locale === 'en' ? 'notesEn' : 'notes')).sort(
         <p class="eyebrow">{t.eyebrow}</p>
         <h1 id="title">{t.siteTitle}<span>{t.punctuation}</span></h1>
         <p class="lede">{t.intro}</p>
-        <a class="button" href="#notes">{t.browse}</a>
+        <a id="notes" class="button" href={localPath(locale, "/spaces/")}>{t.browse}</a>
       </div>
       <figure class="diagram" aria-hidden="true">
         <svg viewBox="0 0 420 290" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -36,18 +32,6 @@ const notes = (await getCollection(locale === 'en' ? 'notesEn' : 'notes')).sort(
         </svg>
         <figcaption><span>INTERFACE</span><span>STATE</span><span>SYSTEM</span></figcaption>
       </figure>
-    </section>
-    <section id="notes" class="notes" aria-labelledby="notes-title">
-      <div class="sectionhead"><p class="eyebrow">NOTEBOOK</p><h2 id="notes-title">{t.notebook}</h2><p>{t.notebookIntro}</p></div>
-      {notes.map(({ id, data }) => (
-        <details>
-          <summary><span class="topic">{data.topic}</span><span class="notetitle">{data.title}</span><span class="toggle" aria-hidden="true"></span></summary>
-          <div class="entry">
-            <p>{data.description}</p>
-            <a class="textlink" href={localPath(locale, `/notes/${id}/`)}>{t.read}<span class="sr-only">：{data.title}</span></a>
-          </div>
-        </details>
-      ))}
     </section>
     <section id="about" class="about" aria-labelledby="about-title">
       <div><p class="eyebrow">ABOUT</p><h2 id="about-title">{t.aboutTitle}</h2></div>
