@@ -1,9 +1,37 @@
 # ledshic · 开发笔记
 
-中文个人网站，使用原生 HTML、CSS 和 SVG，无构建步骤、无第三方脚本。
+中文个人站：<https://ledshic.github.io/>
 
-- 线上访问：<https://ledshic.github.io/>
-- 修改内容：编辑 `index.html` 中的简介或笔记。每条笔记使用 `<details>`，复制一条即可新增。
-- 修改样式：编辑 `styles.css`。
-- 本地预览：直接在浏览器打开 `index.html`，或运行 `python3 -m http.server 8000` 后打开 <http://localhost:8000>。
-- 部署：GitHub Pages 从 `main` 分支的根目录发布。
+站点用 Astro 静态生成，不依赖 React 或服务端运行时。
+
+## 本地开发
+
+使用 Node.js 24：
+
+```sh
+npm ci
+npm run dev
+```
+
+`npm run build` 将静态站输出到 `dist/`；`npm run preview` 预览构建产物。
+
+## 新增一篇笔记
+
+在 `src/content/notes/` 新增一个 Markdown 文件，建议用英文短横线命名，如 `my-note.md`。文件名会成为地址 `/notes/my-note/` 的一部分，已发布的文件名不要随意改。
+
+```md
+---
+title: "我的笔记"
+topic: "前端工程"
+description: "用于网页摘要的一句话。"
+order: 100
+---
+
+从这里开始写正文。
+```
+
+首页自动列出笔记，先按 `order` 排序，再按文件名排序。标题、摘要和正文只需要在 Markdown 文件里改一处。主页在 `src/pages/index.astro`，共享页头页尾在 `src/layouts/Base.astro`，全局样式在 `public/styles.css`。
+
+## 发布
+
+GitHub Pages 由 GitHub Actions 部署。向 `main` 提交后自动构建和发布；也可在 Actions 中手动运行。站点地址和原首页锚点保持不变。
