@@ -1,0 +1,30 @@
+:root{color-scheme:light;--paper:#f4f7f2;--ink:#142821;--body:#334941;--muted:#52665c;--line:#cdd9d0;--light:#e1ebe3;--green:#124835;--warm:#975629;--serif:"Songti SC","Noto Serif SC","STSong",SimSun,serif;--sans:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 var(--sans)}
+a{color:inherit;text-underline-offset:.23em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--warm);outline-offset:4px;border-radius:2px}
+.skip{position:absolute;left:1rem;top:1rem;transform:translateY(-250%);background:var(--ink);color:#fff;padding:.5rem 1rem;z-index:1}.skip:focus{transform:none}
+.shell{width:min(100% - 3rem,70rem);margin-inline:auto}
+.bar{min-height:4.75rem;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.4rem;text-decoration:none;font:700 1.1rem var(--mono);white-space:nowrap}.brand img{margin-right:.25rem}.brand span{color:var(--muted)}
+nav{display:flex;align-items:center;gap:clamp(.8rem,3vw,2rem);font-size:.94rem}nav a{text-decoration:none}nav a:hover,.foot a:hover{text-decoration:underline}.out{font-family:var(--mono)}
+.intro{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center;padding:clamp(3.3rem,8vw,7rem) 0}
+.eyebrow{margin:0 0 .7rem;font:650 .82rem/1.5 var(--mono);letter-spacing:.13em;color:var(--green)}
+h1,h2,p{margin-top:0}h1,h2{font-family:var(--serif);line-height:1.16}h1{font-size:clamp(3.1rem,7.4vw,6rem);letter-spacing:-.08em;margin-bottom:1.25rem}h1 span{color:var(--warm)}
+.lede{max-width:31rem;color:var(--body);font-size:clamp(1.05rem,1.8vw,1.21rem);margin-bottom:1.6rem}
+.button{display:inline-block;border-radius:4px;background:var(--green);color:#fff;padding:.58rem 1.12rem;text-decoration:none;font-weight:600}.button:hover{background:#235f48}
+.diagram{margin:0;padding:.5rem .5rem 1rem;border-radius:5px;background:#142821;color:#cbdfd1;box-shadow:0 14px 36px #163a2921}
+.diagram svg{display:block;width:100%;height:auto}.diagram figcaption{display:flex;justify-content:space-between;gap:.4rem;padding:0 5%;font:.75rem/1.4 var(--mono);letter-spacing:.1em}
+.notes{border-top:1px solid var(--line);padding:2.25rem 0 3.75rem}
+h2{font-size:clamp(1.85rem,4vw,2.9rem);margin:0 0 .55rem}
+.sectionhead>p:last-child{color:var(--muted);margin-bottom:1.5rem}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{display:grid;grid-template-columns:8rem 1fr 1.2rem;align-items:center;gap:1rem;padding:1.1rem .3rem;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover{background:#eaf0e9}
+.topic{color:var(--green);font:600 .88rem/1.5 var(--sans)}.notetitle{font-weight:650}.toggle::before{content:"+";font:1.25rem var(--mono);color:var(--green)}details[open] .toggle::before{content:"−"}
+.entry{padding:0 2rem .9rem 9.3rem;max-width:55rem;color:var(--body)}.entry p{margin-bottom:.65rem}
+.about{display:grid;grid-template-columns:1fr 2fr;gap:1rem 3rem;background:var(--light);border-radius:5px;padding:clamp(1.35rem,4vw,2.5rem);margin-bottom:3.5rem}.about p:not(.eyebrow){color:var(--body);margin-bottom:.65rem}.textlink{color:var(--green);font-weight:650}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0 1.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+@media(max-width:700px){.shell{width:calc(100% - 2rem)}.intro,.about{grid-template-columns:1fr}.intro{gap:1.65rem}.diagram{max-width:31rem}.notes{padding-bottom:2.5rem}summary{grid-template-columns:1fr 1.1rem;gap:.1rem .75rem;padding:.88rem .2rem}.topic{grid-column:1}.notetitle{grid-column:1;grid-row:2}.toggle{grid-column:2;grid-row:1 / span 2}.entry{padding:0 .5rem .8rem .2rem}}
+@media(max-width:365px){nav{gap:.6rem;font-size:.86rem}.brand img{display:none}.bar{gap:.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
