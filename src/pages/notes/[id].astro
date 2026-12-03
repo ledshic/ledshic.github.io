@@ -1,21 +1,13 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import Base from '../../layouts/Base.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import NoteArticle from '../../components/NoteArticle.astro';
 
 export async function getStaticPaths() {
   const notes = await getCollection('notes');
-  return notes.map(note => ({ params: { id: note.id }, props: { note } }));
+  const translated = new Set((await getCollection('notesEn')).map(note => note.id));
+  return notes.map(note => ({ params: { id: note.id }, props: { note, hasAlternate: translated.has(note.id) } }));
 }
-
-interface Props { note: CollectionEntry<'notes'> }
-const { note } = Astro.props;
-const { Content } = await render(note);
+interface Props { note: CollectionEntry<'notes'>; hasAlternate: boolean }
+const { note, hasAlternate } = Astro.props;
 ---
-<Base title={note.data.title + ' · ledshic'} description={note.data.description}>
-  <article class="article">
-    <a class="textlink" href="/#notes">返回笔记</a>
-    <p class="eyebrow">{note.data.topic}</p>
-    <h1>{note.data.title}</h1>
-    <div class="prose"><Content /></div>
-  </article>
-</Base>
+<NoteArticle locale="zh-CN" note={note} hasAlternate={hasAlternate} />

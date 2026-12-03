@@ -30,7 +30,13 @@ order: 100
 从这里开始写正文。
 ```
 
-首页自动列出笔记，先按 `order` 排序，再按文件名排序。标题、摘要和正文只需要在 Markdown 文件里改一处。主页在 `src/pages/index.astro`，共享页头页尾在 `src/layouts/Base.astro`，全局样式在 `public/styles.css`。
+首页自动列出笔记，先按 `order` 排序，再按文件名排序。标题、摘要和正文只需要在 Markdown 文件里改一处。首页模板在 `src/components/Home.astro`，共享页头页尾在 `src/layouts/Base.astro`，全局样式在 `public/styles.css`。
+
+## 英文版
+
+简体中文保留原地址，英语版使用 `/en/`。公共导航和界面文案在 `src/i18n.ts`，两种语言共用首页和文章布局。
+
+翻译文章时，在 `src/content/notes-en/` 新增同名 Markdown 文件，并翻译标题、分类、摘要和正文。相同文件名会让两篇文章互相链接。没有译文时，语言切换会去另一语言的首页，而不是打开不存在的页面。
 
 ## 发布
 
